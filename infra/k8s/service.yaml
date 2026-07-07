@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: crazy-saanvi-1c4a76a0b3-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: crazy-saanvi-1c4a76a0b3
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: crazy-saanvi-1c4a76a0b3-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-e2ca62-coll-99b7b89ed1704a259d5a05df253f40e2/ # e.g. /infallible-naveen-... crazy-saanvi-1c4a76a0b3/
+  scaleTargetRef:
+    name: crazy-saanvi-1c4a76a0b3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: crazy-saanvi-1c4a76a0b3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
